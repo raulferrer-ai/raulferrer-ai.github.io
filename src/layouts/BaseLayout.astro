@@ -3,6 +3,41 @@ import "../styles/global.css";
 interface Props { title: string; description: string; lang?: "en" | "es"; }
 const { title, description, lang = "en" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternatePaths: Record<string, string> = {
+  "/": "/es/",
+  "/es/": "/",
+  "/work/": "/es/proyectos/",
+  "/es/proyectos/": "/work/",
+  "/about/": "/es/sobre-mi/",
+  "/es/sobre-mi/": "/about/",
+  "/engineering/": "/es/ingenieria/",
+  "/es/ingenieria/": "/engineering/",
+  "/writing/": "/es/articulos/",
+  "/es/articulos/": "/writing/"
+};
+const projectMatch = Astro.url.pathname.match(/^\/(work|es\/proyectos)\/([^/]+)\/$/);
+const alternatePath = alternatePaths[Astro.url.pathname] ?? (projectMatch
+  ? projectMatch[1] === "work" ? `/es/proyectos/${projectMatch[2]}/` : `/work/${projectMatch[2]}/`
+  : null);
+const alternate = alternatePath ? new URL(alternatePath, Astro.site) : null;
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Raúl Ferrer García",
+  "url": "https://raulferrer-ai.github.io/",
+  "jobTitle": "Software Architect & Engineering Lead",
+  "description": "Software architecture, mobile engineering, technical leadership and harness engineering.",
+  "knowsAbout": ["Software Architecture", "iOS Engineering", "Flutter", "Mobile Engineering", "Harness Engineering", "AI-assisted Software Engineering"],
+  "sameAs": ["https://github.com/raulferrer-ai"]
+};
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Raúl Ferrer — Engineering, beyond code.",
+  "url": "https://raulferrer-ai.github.io/",
+  "inLanguage": ["en", "es"],
+  "author": { "@type": "Person", "name": "Raúl Ferrer García" }
+};
 ---
 <!doctype html>
 <html lang={lang}>
@@ -10,31 +45,47 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="author" content="Raúl Ferrer García" />
     <meta name="theme-color" content="#090d12" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={canonical} />
+    {alternate && <link rel="alternate" hreflang={lang === "en" ? "es" : "en"} href={alternate} />}
+    {alternate && <link rel="alternate" hreflang="x-default" href={lang === "en" ? canonical : alternate} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Raúl Ferrer — Engineering, beyond code." />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
+    <meta property="og:locale:alternate" content={lang === "es" ? "en_US" : "es_ES"} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify([personSchema, websiteSchema])} />
     <title>{title}</title>
   </head>
   <body>
     <header class="site-header">
       <nav class="container nav" aria-label={lang === "en" ? "Main navigation" : "Navegación principal"}>
-        <a class="brand" href={lang === "en" ? "/" : "/es/"}>RF<span class="accent">.</span></a>
+        <a class="brand" href={lang === "en" ? "/" : "/es/"} aria-label="Raúl Ferrer home">RF<span class="accent">.</span></a>
         <div class="nav-links">
           {lang === "en" ? (
             <>
-              <a href="/work/">Work</a><a href="/about/">About</a><a href="/engineering/">Engineering</a><a href="/writing/">Writing</a><a href="/es/">ES ↗</a>
+              <a href="/work/">Work</a><a href="/about/">About</a><a href="/engineering/">Engineering</a><a href="/writing/">Writing</a><a href="https://github.com/raulferrer-ai" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a href="/es/">ES ↗</a>
             </>
           ) : (
             <>
-              <a href="/es/proyectos/">Proyectos</a><a href="/es/sobre-mi/">Sobre mí</a><a href="/es/ingenieria/">Ingeniería</a><a href="/es/articulos/">Artículos</a><a href="/">EN ↗</a>
+              <a href="/es/proyectos/">Proyectos</a><a href="/es/sobre-mi/">Sobre mí</a><a href="/es/ingenieria/">Ingeniería</a><a href="/es/articulos/">Artículos</a><a href="https://github.com/raulferrer-ai" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a href="/">EN ↗</a>
             </>
           )}
         </div>
       </nav>
     </header>
     <main><slot /></main>
-    <footer class="site-footer"><div class="container">© {new Date().getFullYear()} Raul Ferrer <span class="accent">·</span> Engineering, beyond code.</div></footer>
+    <footer class="site-footer"><div class="container">© {new Date().getFullYear()} Raúl Ferrer García <span class="accent">·</span> Engineering, beyond code. <span> <a href="https://github.com/raulferrer-ai" target="_blank" rel="me noopener noreferrer">GitHub ↗</a></span></div></footer>
   </body>
 </html>
