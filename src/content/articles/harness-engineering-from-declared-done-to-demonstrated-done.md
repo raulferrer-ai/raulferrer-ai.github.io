@@ -21,13 +21,14 @@ tags:
   - Software Architecture
   - Test Automation
 featured: true
+license: "CC BY-NC-SA 4.0"
 ---
 
 # Harness Engineering. From Declared Done to Demonstrated Done
 
 ## Making AI-assisted development verifiable through sensors, gates, and continuous improvement.
 
-In a [previous post](https://raulferrergarcia.com/posts/mobile-tech-lead-from-ios-architecture-to-harness-engineering/), I discussed a hypothesis around the choice of developing cross platform applications (using tools such as Flutter or React Native) vs native apps for iOS and Android.
+In a [previous post](https://raulferrergarcia.com/posts/harness-engineering-for-dual-native-development/harness-engineering-dual-native-mobile/), I discussed a hypothesis around the choice of developing cross platform applications (using tools such as Flutter or React Native) vs native apps for iOS and Android.
 
 Traditionally, re-using code between platforms is seen as a benefit. Having separate native implementations for iOS and Android will often involve more work, repetition and higher maintenance costs. But with the introduction of AI agents, can this be changed?
 
@@ -147,7 +148,7 @@ Also, in accordance with some rules defined in AGENTS.md, the verification gate 
 
 Therefore, closing tasks in this way has changed.
 
-Simply updating the `feature_list.json` is no longer simply a decision to say that we think something is complete. Instead, we must have a repeatable verification process, and a short manual verification checklist to ensure the desired behaviours and user experiences meet the requirements.
+Simply updating the `feature_list.json` is no longer simply a decision to say that we think something is complete. Instead, we must have a repeatable verification process, and a short manual verification checklist to ensure the desired behaviours and user experiences met.
 
 ### Manual vs Automated Verification
 
@@ -171,7 +172,7 @@ When an error occurs:
 2. The error is recorded (what went wrong, and why).
 3. If the error demonstrates a flaw in the engineering process, an improvement will be added to the harness.
 
-For example, suppose that the notifications behave differently between iOS and Android, due to the notification behaviour. Fixing this implementation will resolve the issue in the current feature, but it doesn’t resolve the underlying cause of the issue.
+For example, suppose that the notifications behave differently between iOS and Android, due to the notification behaviour Fixing this implementation will resolve the issue in the current feature, but it doesn’t resolve the underlying cause of the issue.
 
 A better approach would be to improve the shared specification to more clearly define the expected notification behaviour, and include tests that explicitly define what the expected behaviour should be.
 
@@ -245,7 +246,7 @@ A passed CI does not necessarily mean that all acceptance criteria have been met
 ## Decisions made intentionally
 
 - Multiple agents not used: Only one agent is used in this process: Multiple persistent agents (one for iOS and one for Android) were not used. The process uses one agent session, one unified platform, and a shared testing environment.
-- UX checklist not fully automated: Whether the two applications feel like the same product on both devices still needs to be quickly verified by a human.
+- UX checklist not fully automated: whether the two applications feel like the same product on both devices still needs to be quickly verified by a human.
 - Continuous improvement mechanism (flywheel) not just ‘process theater’: Improvements to the process are only made if an actual divergence has occurred. If a new rule or regression test needs to be added, it is only done so if a new deviation has occurred.
 
 The aim of this process was to gain more confidence that work was truly complete, and not to add more bureaucracy.
