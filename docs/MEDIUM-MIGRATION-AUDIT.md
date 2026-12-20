@@ -30,13 +30,13 @@ Among the 203 current candidates:
 - 103 contain code elements.
 - 112 contain blockquotes.
 - 144 contain unordered lists and 25 contain ordered lists.
-- 1 contains a GitHub Gist embed link. Do not execute third-party Gist scripts; preserve the destination as a safe link/reference.
-- 2 contain iframes (both YouTube embeds) and need a rendering/accessibility review.
+- 10 articles contain 112 GitHub Gist embed scripts. Do not execute third-party Gist scripts; convert each embed to a direct Gist link, retaining the original Gist identifier.
+- 2 articles contain 3 YouTube iframes. Preserve the embed target and review responsive sizing/accessibility before publication.
 
-Across all 405 posts there are 3 iframe-containing articles. Image URLs in the export point to Medium's CDN. Preserve their original references initially; localize only when an image can be retrieved and its attribution/rights remain clear.
+Across all 405 posts there are 3 YouTube iframe elements in 2 posts. Image URLs in the export point to Medium's CDN. Preserve their original references initially; localize only when an image can be retrieved and its attribution/rights remain clear.
 
 ## Current status
 
-The Astro article collection, archive pages and individual article route exist on the `migration/articles` branch in draft PR #1. The current branch's latest quality validation must remain green before merge. No Medium article body has been committed yet. No DNS or Netlify settings have been changed.
+The Astro article collection, archive pages and individual article route exist on the `migration/articles` branch in draft PR #1. The latest audit-doc update still needs a fresh CI run. No Medium article body has been committed yet. No DNS or Netlify settings have been changed.
 
 Generated audit CSVs are kept outside the repository. They are inventory aids, not substitutes for the original export.
