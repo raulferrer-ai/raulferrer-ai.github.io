@@ -1,0 +1,10 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+const projects = await getCollection("projects");
+---
+<BaseLayout title="Selected work — Raul Ferrer" description="Selected engineering and architecture case studies.">
+  <section class="container hero"><span class="eyebrow">Portfolio / Work</span><h1>Selected <span class="accent">work.</span></h1><p>Case studies focused on architecture, engineering decisions, quality strategy and verifiable outcomes.</p></section>
+  <section class="section"><div class="container project-grid">{projects.map((project) => <ProjectCard title={project.data.title} summary={project.data.summary} category={project.data.category} technologies={project.data.technologies} href={`/work/${project.id}/`} />)}</div></section>
+</BaseLayout>
