@@ -5,12 +5,24 @@ import ProjectCard from "@/components/ProjectCard.astro";
 const projects = (await getCollection("projects", ({ data }) => data.featured))
   .sort((a, b) => a.id.localeCompare(b.id));
 ---
-<BaseLayout lang="es" title="Raul Ferrer — Ingeniería, más allá del código." description="Arquitectura de software, ingeniería mobile, sistemas de IA y harness engineering.">
+<BaseLayout lang="es" title="Raul Ferrer — Ingeniería, más allá del código." description="Arquitectura de software, ingeniería mobile y sistemas de IA desde la perspectiva del producto, el liderazgo técnico y más de 14 años construyendo aplicaciones móviles.">
   <section class="container hero">
-    <span class="eyebrow">Arquitectura de software · Liderazgo técnico</span>
+    <span class="eyebrow">Arquitectura de software · Ingeniería mobile · Liderazgo técnico</span>
     <h1>Ingeniería,<br /><span class="accent">más allá del código.</span></h1>
-    <p>Diseño sistemas de software, prácticas de ingeniería y flujos de trabajo asistidos por IA para construir productos complejos fiables, mantenibles y medibles.</p>
-    <p><a href="/es/proyectos/">Explorar proyectos →</a></p>
+    <p>Conecto visión de producto, arquitectura de software y liderazgo de ingeniería para transformar requisitos complejos en productos que evolucionan y equipos capaces de entregar con confianza.</p>
+    <p><a href="/es/sobre-mi/">La persona detrás de la ingeniería →</a> · <a href="mailto:raul.ferrer.dev@icloud.com">Contacto</a></p>
+  </section>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Una trayectoria entre disciplinas</span>
+      <h2>Visión de producto.<br /><span class="accent">Profundidad técnica.</span></h2>
+      <div class="project-grid">
+        <article class="project-card"><span class="eyebrow">Más de 14 años</span><h3>Ingeniería mobile</h3><p>iOS nativo, arquitectura multiplataforma y evolución de productos utilizados en entornos educativos reales.</p></article>
+        <article class="project-card"><span class="eyebrow">35 % menos tiempo de desarrollo</span><h3>Convergencia de plataformas</h3><p>Lideré la transición de aplicaciones nativas separadas para iOS y Android a una base de código y un modelo de entrega unificados con Flutter.</p></article>
+        <article class="project-card"><span class="eyebrow">Autor · Apress · 2023</span><h3>Arquitectura aplicada</h3><p>Autor de <em>iOS Architecture Patterns</em>, un libro técnico sobre patrones arquitectónicos para aplicaciones Swift.</p></article>
+        <article class="project-card"><span class="eyebrow">Ciencia · Educación · Tecnología</span><h3>Visión sistémica</h3><p>Una trayectoria que combina química analítica, docencia universitaria, edición educativa, gestión de producto e ingeniería de software.</p></article>
+      </div>
+    </div>
   </section>
   <section class="section">
     <div class="container">
@@ -21,5 +33,5 @@ const projects = (await getCollection("projects", ({ data }) => data.featured))
       </div>
     </div>
   </section>
-  <section class="section"><div class="container"><span class="eyebrow">Áreas de trabajo</span><h2>Arquitectura. Entrega. <span class="accent">Evidencia.</span></h2><p>Plataformas mobile, sistemas con IA e ingeniería de harness: de la estrategia técnica a una entrega verificable.</p></div></section>
+  <section class="section"><div class="container"><span class="eyebrow">Mi forma de trabajar</span><h2>Arquitectura. Entrega. <span class="accent">Evidencia.</span></h2><p>La buena ingeniería va más allá de diseñar un código mantenible. Alinea las decisiones técnicas con los objetivos del producto, convierte la calidad en una práctica operativa y construye sistemas que los equipos pueden comprender, verificar y evolucionar, también cuando la IA participa en el trabajo.</p><p><a href="/es/ingenieria/">Explorar mis principios de ingeniería →</a></p></div></section>
 </BaseLayout>
