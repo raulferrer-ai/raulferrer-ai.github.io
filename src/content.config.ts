@@ -30,4 +30,18 @@ const projects = defineCollection({
   })
 });
 
-export const collections = { projects };
+const articles = defineCollection({
+  type: "content",
+  schema: z.object({
+    title: z.string(),
+    published: z.coerce.date(),
+    source: z.enum(["personal-blog", "medium"]),
+    originalUrl: z.string().url(),
+    language: z.enum(["en", "es"]),
+    categories: z.array(z.string()).default([]),
+    tags: z.array(z.string()).default([]),
+    featured: z.boolean().default(false)
+  })
+});
+
+export const collections = { projects, articles };
