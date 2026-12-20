@@ -5,7 +5,7 @@ import ProjectCard from "@/components/ProjectCard.astro";
 const projects = (await getCollection("projects", ({ data }) => data.featured))
   .sort((a, b) => a.id.localeCompare(b.id));
 ---
-<BaseLayout title="Raul Ferrer — Engineering, beyond code." description="Software architecture, mobile engineering and AI systems shaped by product thinking, technical leadership and more than 14 years building mobile products.">
+<BaseLayout title="Raul Ferrer — Engineering, beyond code." description="Software architecture, mobile engineering and AI systems shaped by product thinking, technical leadership and over 13 years building mobile products.">
   <section class="container hero">
     <span class="eyebrow">Software Architecture · Mobile Engineering · Technical Leadership</span>
     <h1>Engineering,<br /><span class="accent">beyond code.</span></h1>
@@ -17,7 +17,7 @@ const projects = (await getCollection("projects", ({ data }) => data.featured))
       <span class="eyebrow">A career across disciplines</span>
       <h2>Product perspective.<br /><span class="accent">Engineering depth.</span></h2>
       <div class="project-grid">
-        <article class="project-card"><span class="eyebrow">14+ years</span><h3>Mobile engineering</h3><p>Native iOS, cross-platform architecture and the evolution of products used in real educational environments.</p></article>
+        <article class="project-card"><span class="eyebrow">13+ years</span><h3>Mobile engineering</h3><p>Native iOS, cross-platform architecture and the evolution of products used in real educational environments.</p></article>
         <article class="project-card"><span class="eyebrow">One codebase · Unified delivery</span><h3>Platform convergence</h3><p>Led the transition from separate native iOS and Android applications to a shared Flutter codebase and a more unified delivery model.</p></article>
         <article class="project-card"><span class="eyebrow">Author · Apress · 2023</span><h3>Architecture in practice</h3><p>Author of <em>iOS Architecture Patterns</em>, a technical book on architectural patterns for Swift applications.</p></article>
         <article class="project-card"><span class="eyebrow">Science · Education · Technology</span><h3>Systems thinking</h3><p>A background spanning analytical chemistry, university teaching, educational publishing, product ownership and software engineering.</p></article>
