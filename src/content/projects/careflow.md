@@ -3,6 +3,11 @@ title: CareFlow
 titleEs: CareFlow
 summary: A native iOS HealthTech engineering project focused on modern Swift, SwiftUI, concurrency, persistence and testable architecture.
 summaryEs: Un proyecto nativo iOS HealthTech centrado en Swift moderno, SwiftUI, concurrencia, persistencia y arquitectura verificable.
+bodyEs:
+  - "CareFlow es un proyecto avanzado de ingeniería iOS planteado como un producto HealthTech relevante para una empresa. Su objetivo es demostrar competencias actuales de desarrollo nativo mediante un producto coherente, no mediante ejercicios aislados de lenguaje."
+  - "El alcance prioriza límites explícitos del dominio, concurrencia moderna con Swift, estrategia de persistencia, composición con SwiftUI, pruebas automatizadas y decisiones arquitectónicas documentadas."
+  - "Los criterios de aceptación y las decisiones de arquitectura se mantienen junto a la implementación. Los tests y los resultados de compilación constituyen la evidencia de finalización: una funcionalidad no se considera terminada por compilar una sola vez."
+  - "El repositorio de código no se enlaza desde este caso público. Las capturas y el material arquitectónico requieren revisión antes de publicarse. No se utilizan datos de pacientes ni se realizan afirmaciones clínicas."
 category: Mobile Engineering · HealthTech
 technologies: [Swift, SwiftUI, Swift Concurrency, SwiftData, XCTest]
 status: in-development
