@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { data } = project;
+const repositoryLink = data.visibility !== "private" && data.github ? data.github : null;
+---
+<BaseLayout title={`${data.title} — Raul Ferrer`} description={data.summary}>
+  <article class="container hero">
+    <span class="eyebrow">{data.category} / Case study</span>
+    <h1>{data.title}<span class="accent">.</span></h1>
+    <p>{data.summary}</p>
+    <ul class="tags">{data.technologies.map((technology) => <li>{technology}</li>)}</ul>
+    <div class="section"><Content /></div>
+    {repositoryLink && <p><a href={repositoryLink} target="_blank" rel="noreferrer">Source repository ↗</a></p>}
+    {data.demo && <p><a href={data.demo} target="_blank" rel="noreferrer">Product demo ↗</a></p>}
+  </article>
+</BaseLayout>
