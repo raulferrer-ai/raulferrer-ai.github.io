@@ -3,6 +3,11 @@ title: EduPilot
 titleEs: EduPilot
 summary: An EdTech agentic-systems concept exploring bounded AI workflows for learning support, content generation and feedback.
 summaryEs: Un concepto EdTech de sistemas agénticos que explora flujos de IA acotados para acompañamiento del aprendizaje, generación de contenidos y feedback.
+bodyEs:
+  - "Los sistemas de IA educativa necesitan algo más que una interfaz conversacional. Requieren objetivos de aprendizaje explícitos, responsabilidades acotadas, contratos de entrada y salida previsibles y mecanismos para evaluar la calidad del material generado."
+  - "El proyecto explora un flujo de capacidades especializadas y restringidas, en lugar de una red de agentes autónomos sin límites. La planificación, la generación de contenidos y el análisis de resultados se separan mediante interfaces explícitas."
+  - "La arquitectura se evaluará por su trazabilidad, gestión previsible de errores, adecuación pedagógica y capacidad de probar cada responsabilidad de forma independiente."
+  - "El caso público describirá decisiones arquitectónicas verificadas sin publicar código privado, prompts internos, credenciales ni documentación confidencial."
 category: AI Systems · EdTech
 technologies: [LLM, Agentic Workflows, System Architecture, EdTech]
 status: in-development
