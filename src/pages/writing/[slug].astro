@@ -16,6 +16,7 @@ const date = data.published.toLocaleDateString(data.language === "es" ? "es-ES" 
     <span class="eyebrow">{data.source === "medium" ? "Medium" : "Personal blog"} · {date} · {data.language.toUpperCase()}</span>
     <h1>{data.title}</h1>
     <div class="section"><Content /></div>
+    {data.license && <p>License: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">{data.license}</a></p>}
     <p><a href={data.originalUrl} target="_blank" rel="noopener noreferrer">{data.language === "es" ? "Consultar publicación original" : "View original publication"} ↗</a></p>
   </article>
 </BaseLayout>
