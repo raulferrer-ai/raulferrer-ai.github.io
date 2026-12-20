@@ -5,7 +5,7 @@ import ProjectCard from "@/components/ProjectCard.astro";
 const projects = (await getCollection("projects", ({ data }) => data.featured))
   .sort((a, b) => a.id.localeCompare(b.id));
 ---
-<BaseLayout lang="es" title="Raul Ferrer — Ingeniería, más allá del código." description="Arquitectura de software, ingeniería mobile y sistemas de IA desde la perspectiva del producto, el liderazgo técnico y más de 14 años construyendo aplicaciones móviles.">
+<BaseLayout lang="es" title="Raul Ferrer — Ingeniería, más allá del código." description="Arquitectura de software, ingeniería mobile y sistemas de IA desde la perspectiva del producto, el liderazgo técnico y más de 13 años construyendo aplicaciones móviles.">
   <section class="container hero">
     <span class="eyebrow">Arquitectura de software · Ingeniería mobile · Liderazgo técnico</span>
     <h1>Ingeniería,<br /><span class="accent">más allá del código.</span></h1>
@@ -17,7 +17,7 @@ const projects = (await getCollection("projects", ({ data }) => data.featured))
       <span class="eyebrow">Una trayectoria entre disciplinas</span>
       <h2>Visión de producto.<br /><span class="accent">Profundidad técnica.</span></h2>
       <div class="project-grid">
-        <article class="project-card"><span class="eyebrow">Más de 14 años</span><h3>Ingeniería mobile</h3><p>iOS nativo, arquitectura multiplataforma y evolución de productos utilizados en entornos educativos reales.</p></article>
+        <article class="project-card"><span class="eyebrow">Más de 13 años</span><h3>Ingeniería mobile</h3><p>iOS nativo, arquitectura multiplataforma y evolución de productos utilizados en entornos educativos reales.</p></article>
         <article class="project-card"><span class="eyebrow">Una base de código · Entrega unificada</span><h3>Convergencia de plataformas</h3><p>Lideré la transición de aplicaciones nativas separadas para iOS y Android a una base de código compartida con Flutter y un modelo de entrega más unificado.</p></article>
         <article class="project-card"><span class="eyebrow">Autor · Apress · 2023</span><h3>Arquitectura aplicada</h3><p>Autor de <em>iOS Architecture Patterns</em>, un libro técnico sobre patrones arquitectónicos para aplicaciones Swift.</p></article>
         <article class="project-card"><span class="eyebrow">Ciencia · Educación · Tecnología</span><h3>Visión sistémica</h3><p>Una trayectoria que combina química analítica, docencia universitaria, edición educativa, gestión de producto e ingeniería de software.</p></article>
