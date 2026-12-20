@@ -64,11 +64,12 @@ const websiteSchema = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify([personSchema, websiteSchema])} />
     <title>{title}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">{lang === "en" ? "Skip to main content" : "Saltar al contenido principal"}</a>
     <header class="site-header">
       <nav class="container nav" aria-label={lang === "en" ? "Main navigation" : "Navegación principal"}>
         <a class="brand" href={lang === "en" ? "/" : "/es/"} aria-label="Raúl Ferrer home">RF<span class="accent">.</span></a>
@@ -85,7 +86,7 @@ const websiteSchema = {
         </div>
       </nav>
     </header>
-    <main><slot /></main>
+    <main id="main-content" tabindex="-1"><slot /></main>
     <footer class="site-footer"><div class="container">© {new Date().getFullYear()} Raúl Ferrer García <span class="accent">·</span> Engineering, beyond code. <span> <a href="https://github.com/raulferrer-ai" target="_blank" rel="me noopener noreferrer">GitHub ↗</a> · <a href="https://www.linkedin.com/in/raulferrergarcia/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></span></div></footer>
   </body>
 </html>
