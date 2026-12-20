@@ -1,7 +1,15 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
-<BaseLayout lang="es" title="Ingeniería — Raul Ferrer" description="Principios de ingeniería, arquitectura y calidad.">
-  <section class="container hero"><span class="eyebrow">Ingeniería</span><h1>La calidad debe ser <span class="accent">operativa.</span></h1><p>La arquitectura se expresa mediante límites, contratos, comprobaciones automatizadas y evidencias; no solo mediante diagramas.</p></section>
-  <section class="section"><div class="container"><h2>Principios de ingeniería</h2><p>Especificaciones explícitas · Límites modulares · Contratos verificables · Puertas de calidad automatizadas · Evidencia reproducible · Flujos de IA seguros.</p></div></section>
+<BaseLayout lang="es" title="Principios de ingeniería — Raul Ferrer" description="Un enfoque práctico de arquitectura de software, ingeniería mobile y entrega asistida por IA: contratos explícitos, límites modulares, puertas de calidad automatizadas y evidencias reproducibles.">
+  <section class="container hero"><span class="eyebrow">Ingeniería</span><h1>La calidad debe ser <span class="accent">operativa.</span></h1><p>La arquitectura se expresa mediante límites, contratos, comprobaciones automatizadas y evidencias; no solo mediante diagramas. Mi enfoque conecta la intención del producto con la implementación y convierte la definición de terminado en algo verificable.</p></section>
+  <section class="section"><div class="container"><span class="eyebrow">Principios</span><h2>Diseñar para cambiar.<br /><span class="accent">Verificar el resultado.</span></h2>
+    <div class="project-grid">
+      <article class="project-card"><span class="eyebrow">01 · Alineación con producto</span><h3>Empezar por el problema</h3><p>Traducir las necesidades de usuarios y negocio en alcance explícito, restricciones, exclusiones y criterios de aceptación antes de elegir tecnologías o diseñar módulos.</p></article>
+      <article class="project-card"><span class="eyebrow">02 · Arquitectura</span><h3>Hacer explícitos los límites</h3><p>Definir responsabilidades de módulos, dirección de dependencias, propiedad de datos y contratos de integración. Elegir la arquitectura más sencilla que proteja las vías de cambio importantes del producto.</p></article>
+      <article class="project-card"><span class="eyebrow">03 · Ingeniería de calidad</span><h3>Convertir la calidad en puertas</h3><p>Usar formato, análisis estático, pruebas unitarias y de integración, validación de esquemas y CI como controles ejecutables. Un build correcto demuestra que han pasado unas comprobaciones concretas, no que todo sea infalible.</p></article>
+      <article class="project-card"><span class="eyebrow">04 · Ingeniería asistida por IA</span><h3>Acotar el agente, reforzar el harness</h3><p>Proporcionar a las herramientas de IA especificaciones versionadas, permisos limitados, interfaces estables y validación independiente. Los agentes pueden implementar; el harness verifica si el resultado cumple el contrato.</p></article>
+    </div>
+  </div></section>
+  <section class="section"><div class="container"><span class="eyebrow">Trabajo aplicado</span><h2>Principios sometidos a <span class="accent">prueba.</span></h2><p><a href="/es/proyectos/mobile-ai-harness/">Mobile AI Harness</a> explora especificaciones compartidas y puertas de calidad para desarrollo mobile nativo. <a href="/es/proyectos/careflow/">CareFlow</a> aplica arquitectura iOS y Swift moderno a un escenario HealthTech. <a href="/es/proyectos/edupilot/">EduPilot</a> explora flujos agénticos acotados en un producto educativo.</p></div></section>
 </BaseLayout>
