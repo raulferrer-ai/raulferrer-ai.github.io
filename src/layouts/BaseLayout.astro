@@ -28,7 +28,7 @@ const personSchema = {
   "jobTitle": "Software Architect & Engineering Lead",
   "description": "Software architecture, mobile engineering, technical leadership and harness engineering.",
   "knowsAbout": ["Software Architecture", "iOS Engineering", "Flutter", "Mobile Engineering", "Harness Engineering", "AI-assisted Software Engineering"],
-  "sameAs": ["https://github.com/raulferrer-ai"]
+  "sameAs": ["https://github.com/raulferrer-ai", "https://www.linkedin.com/in/raulferrergarcia/"]
 };
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -75,17 +75,17 @@ const websiteSchema = {
         <div class="nav-links">
           {lang === "en" ? (
             <>
-              <a href="/work/">Work</a><a href="/about/">About</a><a href="/engineering/">Engineering</a><a href="/writing/">Writing</a><a href="https://github.com/raulferrer-ai" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a href="/es/">ES ↗</a>
+              <a href="/work/">Work</a><a href="/about/">About</a><a href="/engineering/">Engineering</a><a href="/writing/">Writing</a><a href="https://github.com/raulferrer-ai" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/raulferrergarcia/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a><a href="/es/">ES ↗</a>
             </>
           ) : (
             <>
-              <a href="/es/proyectos/">Proyectos</a><a href="/es/sobre-mi/">Sobre mí</a><a href="/es/ingenieria/">Ingeniería</a><a href="/es/articulos/">Artículos</a><a href="https://github.com/raulferrer-ai" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a href="/">EN ↗</a>
+              <a href="/es/proyectos/">Proyectos</a><a href="/es/sobre-mi/">Sobre mí</a><a href="/es/ingenieria/">Ingeniería</a><a href="/es/articulos/">Artículos</a><a href="https://github.com/raulferrer-ai" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/raulferrergarcia/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a><a href="/">EN ↗</a>
             </>
           )}
         </div>
       </nav>
     </header>
     <main><slot /></main>
-    <footer class="site-footer"><div class="container">© {new Date().getFullYear()} Raúl Ferrer García <span class="accent">·</span> Engineering, beyond code. <span> <a href="https://github.com/raulferrer-ai" target="_blank" rel="me noopener noreferrer">GitHub ↗</a></span></div></footer>
+    <footer class="site-footer"><div class="container">© {new Date().getFullYear()} Raúl Ferrer García <span class="accent">·</span> Engineering, beyond code. <span> <a href="https://github.com/raulferrer-ai" target="_blank" rel="me noopener noreferrer">GitHub ↗</a> · <a href="https://www.linkedin.com/in/raulferrergarcia/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></span></div></footer>
   </body>
 </html>
