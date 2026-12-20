@@ -40,7 +40,8 @@ const articles = defineCollection({
     language: z.enum(["en", "es"]),
     categories: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
-    featured: z.boolean().default(false)
+    featured: z.boolean().default(false),
+    license: z.string().optional()
   })
 });
 
