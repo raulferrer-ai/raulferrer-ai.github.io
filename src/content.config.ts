@@ -7,6 +7,7 @@ const projects = defineCollection({
     titleEs: z.string(),
     summary: z.string(),
     summaryEs: z.string(),
+    bodyEs: z.array(z.string()).min(1),
     category: z.string(),
     technologies: z.array(z.string()),
     status: z.enum(["in-development", "active", "completed", "concept"]),
