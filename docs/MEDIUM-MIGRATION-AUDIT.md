@@ -9,10 +9,12 @@ The original ZIP had a truncated central directory. Its local entries were recov
 - 405 HTML files recovered from `posts/`.
 - 393 published entries and 12 drafts.
 - 254 published long-form entries (at least 1,000 visible body characters).
-- 203 long-form entries match the current technical/leadership topic filters and are migration candidates, not yet approved for publication.
-- 51 additional long-form entries did not match those filters and remain subject to relevance review.
+- 203 initial long-form candidates matched technical/leadership topic filters.
+- 26 of those initial candidates were excluded as low relevance (general self-help, productivity, creator/Medium marketing or unrelated trend pieces).
+- 177 curated long-form articles remain in scope: 159 have no title-level match against the personal blog; 18 published articles are held for cross-post body comparison.
+- 51 additional long-form entries did not match the initial technical/leadership filter and remain outside the curated set.
 - 8 short-form published posts and 131 short responses/entries.
-- 19 Medium entries have title similarity with one of the 31 personal-blog articles. These are **possible cross-posts only**; no item is to be discarded on title similarity alone. Body comparison is still required.
+- 12 drafts are excluded from public migration.
 
 ## Preservation rules
 
@@ -25,18 +27,18 @@ The original ZIP had a truncated central directory. Its local entries were recov
 
 ## Export-specific rendering cases
 
-Among the 203 current candidates:
-- 200 contain images (476 image elements in total).
+Among the 177 curated articles:
+- 174 contain images (439 image elements in total).
 - 103 contain code elements.
-- 112 contain blockquotes.
-- 144 contain unordered lists and 25 contain ordered lists.
+- 88 contain blockquotes.
+- 134 contain unordered lists and 21 contain ordered lists.
 - 10 articles contain 112 GitHub Gist embed scripts. Do not execute third-party Gist scripts; convert each embed to a direct Gist link, retaining the original Gist identifier.
-- 2 articles contain 3 YouTube iframes. Preserve the embed target and review responsive sizing/accessibility before publication.
+- 2 articles contain 3 YouTube iframes. Preserve the embed targets and review responsive sizing/accessibility before publication.
 
-Across all 405 posts there are 3 YouTube iframe elements in 2 posts. Image URLs in the export point to Medium's CDN. Preserve their original references initially; localize only when an image can be retrieved and its attribution/rights remain clear.
+Image URLs in the export point to Medium's CDN. Preserve their original references initially; localize only when an image can be retrieved and its attribution/rights remain clear.
 
 ## Current status
 
-The Astro article collection, archive pages and individual article route exist on the `migration/articles` branch in draft PR #1. The latest audit-doc update still needs a fresh CI run. No Medium article body has been committed yet. No DNS or Netlify settings have been changed.
+The Astro article collection, archive pages and individual article route exist on the `migration/articles` branch in draft PR #1. The latest audit-doc update still needs a fresh CI run. No article body has been committed to the repository yet. A separate migration package has been generated and structurally validated, but has not been applied to the repository. No DNS or Netlify settings have been changed.
 
-Generated audit CSVs are kept outside the repository. They are inventory aids, not substitutes for the original export.
+Generated audit CSVs and the migration package are review artifacts, not substitutes for the original export.
