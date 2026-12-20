@@ -1,7 +1,15 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
-<BaseLayout title="Engineering — Raul Ferrer" description="Engineering principles, architecture and quality practices.">
-  <section class="container hero"><span class="eyebrow">Engineering</span><h1>Make quality <span class="accent">operational.</span></h1><p>Architecture is expressed through boundaries, contracts, automated checks and evidence — not diagrams alone.</p></section>
-  <section class="section"><div class="container"><h2>Engineering principles</h2><p>Explicit specifications · Modular boundaries · Testable contracts · Automated quality gates · Reproducible evidence · Safe AI-assisted workflows.</p></div></section>
+<BaseLayout title="Engineering principles — Raul Ferrer" description="A practical approach to software architecture, mobile engineering and AI-assisted delivery: explicit contracts, modular boundaries, automated quality gates and reproducible evidence.">
+  <section class="container hero"><span class="eyebrow">Engineering</span><h1>Make quality <span class="accent">operational.</span></h1><p>Architecture is expressed through boundaries, contracts, automated checks and evidence — not diagrams alone. My approach connects product intent to implementation and makes the definition of done verifiable.</p></section>
+  <section class="section"><div class="container"><span class="eyebrow">Principles</span><h2>Design for change.<br /><span class="accent">Verify the result.</span></h2>
+    <div class="project-grid">
+      <article class="project-card"><span class="eyebrow">01 · Product alignment</span><h3>Start with the problem</h3><p>Translate user and business needs into explicit scope, constraints, non-goals and acceptance criteria before selecting technologies or designing modules.</p></article>
+      <article class="project-card"><span class="eyebrow">02 · Architecture</span><h3>Make boundaries explicit</h3><p>Define module responsibilities, dependency direction, data ownership and integration contracts. Prefer the simplest architecture that protects the product's important change paths.</p></article>
+      <article class="project-card"><span class="eyebrow">03 · Quality engineering</span><h3>Turn quality into gates</h3><p>Use formatting, static analysis, unit and integration tests, schema validation and CI as executable controls. A green build is evidence for defined checks, not a blanket claim of correctness.</p></article>
+      <article class="project-card"><span class="eyebrow">04 · AI-assisted engineering</span><h3>Constrain the agent, strengthen the harness</h3><p>Give AI tools versioned specifications, bounded permissions, stable interfaces and independent validation. Agents can implement; the harness verifies whether the result meets the contract.</p></article>
+    </div>
+  </div></section>
+  <section class="section"><div class="container"><span class="eyebrow">Applied work</span><h2>Principles under <span class="accent">pressure.</span></h2><p><a href="/work/mobile-ai-harness/">Mobile AI Harness</a> explores shared specifications and quality gates for native mobile development. <a href="/work/careflow/">CareFlow</a> applies modern Swift and iOS architecture to a HealthTech scenario. <a href="/work/edupilot/">EduPilot</a> explores bounded agent workflows in an educational product context.</p></div></section>
 </BaseLayout>
