@@ -1,8 +1,37 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const articles = (await getCollection("articles")).sort(
+  (a, b) => b.data.published.valueOf() - a.data.published.valueOf()
+);
 ---
-<BaseLayout lang="es" title="Publicaciones — Raul Ferrer" description="Publicaciones técnicas de Raul Ferrer sobre arquitectura de software, ingeniería iOS y sistemas mobile mantenibles.">
-  <section class="container hero"><span class="eyebrow">Publicaciones</span><h1>Ideas llevadas a la <span class="accent">práctica.</span></h1><p>Escritura técnica sobre arquitectura de software, ingeniería mobile, harness engineering y sistemas de IA, basada en implementaciones y decisiones de ingeniería.</p></section>
-  <section class="section"><div class="container"><span class="eyebrow">Libro · Apress · 2023</span><h2><em>iOS Architecture Patterns</em></h2><p><strong>MVC, MVP, MVVM, VIPER y VIP en Swift.</strong></p><p>Un recorrido práctico por los patrones arquitectónicos utilizados para estructurar aplicaciones iOS, sus compromisos y las circunstancias en las que cada enfoque tiene sentido.</p><p><a href="https://link.springer.com/book/10.1007/978-1-4842-9069-9" target="_blank" rel="noopener noreferrer">Consultar el libro en Springer / Apress →</a></p></div></section>
-  <section class="section"><div class="container"><span class="eyebrow">Línea editorial</span><h2>Ingeniería, <span class="accent">sin ruido.</span></h2><p>Los próximos artículos tratarán decisiones de arquitectura, evolución de plataformas mobile, diseño de harnesses y controles operativos para una ingeniería asistida por IA fiable. Se publicarán aquí después de su revisión técnica y editorial.</p></div></section>
+<BaseLayout lang="es" title="Artículos y publicaciones — Raul Ferrer" description="Artículos originales de Raul Ferrer sobre arquitectura de software, ingeniería mobile, liderazgo técnico y sistemas de IA.">
+  <section class="container hero">
+    <span class="eyebrow">Artículos y publicaciones</span>
+    <h1>Ideas llevadas a la <span class="accent">práctica.</span></h1>
+    <p>Archivo de artículos originales. Cada texto se conserva en su idioma de publicación, sin reescritura editorial.</p>
+  </section>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Libro · Apress · 2023</span>
+      <h2><em>iOS Architecture Patterns</em></h2>
+      <p><strong>MVC, MVP, MVVM, VIPER y VIP en Swift.</strong></p>
+      <p><a href="https://link.springer.com/book/10.1007/978-1-4842-9069-9" target="_blank" rel="noopener noreferrer">Consultar el libro en Springer / Apress →</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Archivo completo ({articles.length})</span>
+      <div class="project-grid">
+        {articles.map((article) => (
+          <article class="project-card">
+            <span class="eyebrow">{article.data.language.toUpperCase()} · {article.data.published.toLocaleDateString("es-ES", { year: "numeric", month: "short", day: "numeric" })}</span>
+            <h3><a href={`/writing/${article.id}/`}>{article.data.title}</a></h3>
+            <p><a href={article.data.originalUrl} target="_blank" rel="noopener noreferrer">Publicación original ↗</a></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>
