@@ -27,7 +27,7 @@ const articles = (await getCollection("articles")).sort(
         {articles.map((article) => (
           <article class="project-card">
             <span class="eyebrow">{article.data.language.toUpperCase()} · {article.data.published.toLocaleDateString("es-ES", { year: "numeric", month: "short", day: "numeric" })}</span>
-            <h3><a href={`/writing/${article.id}/`}>{article.data.title}</a></h3>
+            <h3><a href={`/writing/${article.id.replace(/\.md$/, "")}/`}>{article.data.title}</a></h3>
             <p><a href={article.data.originalUrl} target="_blank" rel="noopener noreferrer">Publicación original ↗</a></p>
           </article>
         ))}

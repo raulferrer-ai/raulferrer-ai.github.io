@@ -29,12 +29,12 @@ const spanish = articles.filter((article) => article.data.language === "es");
         {english.map((article) => (
           <article class="project-card">
             <span class="eyebrow">{article.data.categories.join(" · ") || "Article"} / {article.data.published.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" })}</span>
-            <h3><a href={`/writing/${article.id}/`}>{article.data.title}</a></h3>
+            <h3><a href={`/writing/${article.id.replace(/\.md$/, "")}/`}>{article.data.title}</a></h3>
             <p><a href={article.data.originalUrl} target="_blank" rel="noopener noreferrer">Original publication ↗</a></p>
           </article>
         ))}
       </div>
     </div>
   </section>
-  {spanish.length > 0 && <section class="section"><div class="container"><span class="eyebrow">Artículos · Español ({spanish.length})</span><div class="project-grid">{spanish.map((article) => <article class="project-card"><span class="eyebrow">{article.data.published.toLocaleDateString("es-ES")}</span><h3><a href={`/writing/${article.id}/`}>{article.data.title}</a></h3><p><a href={article.data.originalUrl} target="_blank" rel="noopener noreferrer">Publicación original ↗</a></p></article>)}</div></div></section>}
+  {spanish.length > 0 && <section class="section"><div class="container"><span class="eyebrow">Artículos · Español ({spanish.length})</span><div class="project-grid">{spanish.map((article) => <article class="project-card"><span class="eyebrow">{article.data.published.toLocaleDateString("es-ES")}</span><h3><a href={`/writing/${article.id.replace(/\.md$/, "")}/`}>{article.data.title}</a></h3><p><a href={article.data.originalUrl} target="_blank" rel="noopener noreferrer">Publicación original ↗</a></p></article>)}</div></div></section>}
 </BaseLayout>
