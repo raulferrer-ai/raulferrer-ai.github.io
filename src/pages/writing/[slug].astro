@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles");
+  return articles.map((article) => ({
+    params: { slug: article.id.replace(/\.md$/, "") },
+    props: { article },
+  }));
+}
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { data } = article;
+const date = data.published.toLocaleDateString(data.language === "es" ? "es-ES" : "en-GB", { year: "numeric", month: "long", day: "numeric" });
+---
+<BaseLayout lang={data.language} title={`${data.title} — Raul Ferrer`} description={data.description || data.subtitle || data.title}>
+  <article class="container hero">
+    <span class="eyebrow">{data.source === "medium" ? "Medium" : "Personal blog"} · {date} · {data.language.toUpperCase()}</span>
+    <h1>{data.title}</h1>
+    <div class="section"><Content /></div>
+    {data.license && <p>License: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">{data.license}</a></p>}
+    <p><a href={data.originalUrl} target="_blank" rel="noopener noreferrer">{data.language === "es" ? "Consultar publicación original" : "View original publication"} ↗</a></p>
+  </article>
+</BaseLayout>

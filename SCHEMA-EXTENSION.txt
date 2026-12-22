@@ -1,0 +1,10 @@
+Add these fields to the `articles` schema in `src/content.config.ts`:
+
+    subtitle: z.string().default(""),
+    description: z.string().default(""),
+    cover: z.string().default(""),
+    coverInContent: z.boolean().default(false),
+    pinned: z.boolean().default(false),
+    sourcePath: z.string().optional(),
+
+In `src/pages/writing/[slug].astro`, change the BaseLayout description prop from `description={data.title}` to `description={data.description || data.subtitle || data.title}`.

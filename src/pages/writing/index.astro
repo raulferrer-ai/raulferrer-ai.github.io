@@ -1,8 +1,40 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const articles = (await getCollection("articles")).sort(
+  (a, b) => b.data.published.valueOf() - a.data.published.valueOf()
+);
+const english = articles.filter((article) => article.data.language === "en");
+const spanish = articles.filter((article) => article.data.language === "es");
 ---
-<BaseLayout title="Writing & publications — Raul Ferrer" description="Technical writing and publications by Raul Ferrer on software architecture, iOS engineering and maintainable mobile systems.">
-  <section class="container hero"><span class="eyebrow">Writing & publications</span><h1>Ideas into <span class="accent">practice.</span></h1><p>Technical writing on software architecture, mobile engineering, harness engineering and AI systems — grounded in implementation and engineering trade-offs.</p></section>
-  <section class="section"><div class="container"><span class="eyebrow">Book · Apress · 2023</span><h2><em>iOS Architecture Patterns</em></h2><p><strong>MVC, MVP, MVVM, VIPER, and VIP in Swift.</strong></p><p>A practical exploration of the architectural patterns used to structure iOS applications, their trade-offs and the conditions in which each approach makes sense.</p><p><a href="https://link.springer.com/book/10.1007/978-1-4842-9069-9" target="_blank" rel="noopener noreferrer">View the book at Springer / Apress →</a></p></div></section>
-  <section class="section"><div class="container"><span class="eyebrow">Editorial direction</span><h2>Engineering notes, <span class="accent">not hype.</span></h2><p>Future articles will focus on architecture decisions, mobile platform evolution, harness design and the operational controls needed for reliable AI-assisted engineering. Articles will be published here after technical and editorial review.</p></div></section>
+<BaseLayout title="Writing & publications — Raul Ferrer" description="Original technical articles by Raul Ferrer on software architecture, mobile engineering, technical leadership and AI systems.">
+  <section class="container hero">
+    <span class="eyebrow">Writing & publications</span>
+    <h1>Ideas into <span class="accent">practice.</span></h1>
+    <p>Original articles, preserved in their publication language and without editorial rewriting.</p>
+  </section>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Book · Apress · 2023</span>
+      <h2><em>iOS Architecture Patterns</em></h2>
+      <p><strong>MVC, MVP, MVVM, VIPER, and VIP in Swift.</strong></p>
+      <p><a href="https://link.springer.com/book/10.1007/978-1-4842-9069-9" target="_blank" rel="noopener noreferrer">View the book at Springer / Apress →</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Articles · English ({english.length})</span>
+      <div class="project-grid">
+        {english.map((article) => (
+          <article class="project-card">
+            <span class="eyebrow">{article.data.categories.join(" · ") || "Article"} / {article.data.published.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" })}</span>
+            <h3><a href={`/writing/${article.id.replace(/\.md$/, "")}/`}>{article.data.title}</a></h3>
+            <p><a href={article.data.originalUrl} target="_blank" rel="noopener noreferrer">Original publication ↗</a></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  {spanish.length > 0 && <section class="section"><div class="container"><span class="eyebrow">Artículos · Español ({spanish.length})</span><div class="project-grid">{spanish.map((article) => <article class="project-card"><span class="eyebrow">{article.data.published.toLocaleDateString("es-ES")}</span><h3><a href={`/writing/${article.id.replace(/\.md$/, "")}/`}>{article.data.title}</a></h3><p><a href={article.data.originalUrl} target="_blank" rel="noopener noreferrer">Publicación original ↗</a></p></article>)}</div></div></section>}
 </BaseLayout>
